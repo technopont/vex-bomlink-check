@@ -14,24 +14,63 @@ analysis to any component.
 - the serial number and version in each BOM-Link match the SBOM;
 - the referenced component exists in the SBOM.
 
+## Installation
+
+Requires Python 3, no external dependency. Download `vex_bomlink_check.py`, or clone the repository:
+
+```
+git clone https://github.com/technopont/vex-bomlink-check.git
+cd vex-bomlink-check
+```
+
 ## Usage
 
 ```
 python vex_bomlink_check.py sbom.cdx.json vex.cdx.json
 ```
 
-Exit code 0 when every reference is valid, 1 otherwise, so it can run in a CI pipeline.
+Exit codes, so it can run in a CI pipeline:
 
-Example output:
+- `0`: every reference is valid;
+- `1`: at least one error (or the SBOM has no valid `serialNumber`);
+- `2`: wrong number of arguments.
+
+Messages are printed in French.
+
+## Try it
+
+The `examples` folder holds a fictional SBOM and two VEX documents, all valid against the CycloneDX 1.6 schema.
 
 ```
-SBOM 3f2a8c1e-5b7d-4e9a-9c21-0d6b8e4f7a10 version 1 : 1 composants
+python vex_bomlink_check.py examples/sbom.cdx.json examples/vex-ok.cdx.json
+```
+
+```
+SBOM 7d3e9b52-1c4a-4f8e-a6b0-2e9f5c13d847 version 1 : 3 composants
+OK : toutes les references sont valides.
+```
+
+```
+python vex_bomlink_check.py examples/sbom.cdx.json examples/vex-errors.cdx.json
+```
+
+```
+SBOM 7d3e9b52-1c4a-4f8e-a6b0-2e9f5c13d847 version 1 : 3 composants
 [ERREUR] CVE-0000-0001 : reference locale, pas de BOM-Link : mbedtls@3.6.0
 [ERREUR] CVE-0000-0002 : version 2 au lieu de 1
-2 erreur(s).
+[ERREUR] CVE-0000-0003 : composant introuvable dans le SBOM : lwip@2.1.3
+[ERREUR] CVE-0000-0004 : numero de serie different du SBOM : 00000000-0000-0000-0000-000000000000
+4 erreur(s).
 ```
 
-Requires Python 3, no external dependency.
+The four errors are: a local reference instead of a BOM-Link, a wrong SBOM version, a component missing from the SBOM, and a BOM-Link pointing to another SBOM.
+
+## What it does not check
+
+- the validity of either document against the CycloneDX schema (use `cyclonedx validate` for that);
+- the analysis itself: states, justifications and whether they are correct;
+- XML documents, or a VEX embedded in the SBOM;
+- `affects.versions` ranges.
 
 ## Licence
 
