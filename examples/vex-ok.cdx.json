@@ -1,0 +1,31 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:66002162-5ac0-4165-92b3-e3953958b456",
+  "version": 1,
+  "vulnerabilities": [
+    {
+      "id": "CVE-0000-0001",
+      "affects": [
+        {
+          "ref": "urn:cdx:7d3e9b52-1c4a-4f8e-a6b0-2e9f5c13d847/1#mbedtls@3.6.0"
+        }
+      ],
+      "analysis": {
+        "state": "not_affected",
+        "justification": "code_not_present"
+      }
+    },
+    {
+      "id": "CVE-0000-0002",
+      "affects": [
+        {
+          "ref": "urn:cdx:7d3e9b52-1c4a-4f8e-a6b0-2e9f5c13d847/1#freertos-kernel@10.6.2"
+        }
+      ],
+      "analysis": {
+        "state": "in_triage"
+      }
+    }
+  ]
+}

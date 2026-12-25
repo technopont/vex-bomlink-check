@@ -1,0 +1,30 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:7d3e9b52-1c4a-4f8e-a6b0-2e9f5c13d847",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "firmware",
+      "bom-ref": "demo-sensor-fw@1.0.0",
+      "name": "demo-sensor-fw",
+      "version": "1.0.0"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "mbedtls@3.6.0",
+      "name": "mbedtls",
+      "version": "3.6.0",
+      "purl": "pkg:github/Mbed-TLS/mbedtls@v3.6.0"
+    },
+    {
+      "type": "operating-system",
+      "bom-ref": "freertos-kernel@10.6.2",
+      "name": "freertos-kernel",
+      "version": "10.6.2",
+      "purl": "pkg:github/FreeRTOS/FreeRTOS-Kernel@V10.6.2"
+    }
+  ]
+}
